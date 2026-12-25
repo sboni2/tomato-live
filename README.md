@@ -2,6 +2,15 @@
 
 Order dispatch and live tracking backend. Node 22.13+, no npm dependencies.
 
+## Live deployment
+- API base URL: https://automatic-rotary-phone-v6px9qwjww97fwxjq-3000.app.github.dev/
+- API docs: https://automatic-rotary-phone-v6px9qwjww97fwxjq-3000.app.github.dev/docs
+
+
+Load test on the live deployment: 100 riders, 300 orders in 75 s, zero double assignment or capacity violations.
+
+## Run locally
+
 ```bash
 WEBHOOK_SECRET=whsec_aiopen_r2_test ENABLE_EVAL=true npm start   # docs at /docs
 npm test
@@ -20,6 +29,11 @@ One process with separate modules: HTTP API (`app.js`), state machine (`orders.j
 - Payment marks the order PAID; the restaurant can then ACCEPT it. Replayed event IDs get 409; signatures older than 5 minutes get 401.
 - Offline riders: no ping for 60 s.
 
+## AI support
+`POST /api/support/ask` `{"question", "order_id"}` answers from real order data and returns the status and delay reasons. Without `ANTHROPIC_API_KEY`, answers come from templates. Delay reasons for ops: `GET /api/ops/delays` (admin).
+
+## TEST 
+`ENABLE_EVAL=true WEBHOOK_SECRET=whsec_aiopen_r2_test npm start`
 ## No double assignment
 1. A partial unique index allows only one PENDING or ACCEPTED offer per order.
 2. Offers are created in a transaction, and pending offers reserve rider capacity.

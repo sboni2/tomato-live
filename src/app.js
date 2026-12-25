@@ -38,6 +38,7 @@ export function createApp(cfg) {
   const routes = [];
   const route = (method, pattern, fn) => routes.push([method, new RegExp(`^${pattern.replace(/:\w+/g, '([^/]+)')}$`), fn]);
 
+  route('GET', '/', (req, res) => { res.writeHead(302, { location: '/docs' }); res.end(); });
   route('GET', '/health', (req, res) => h.send(res, 200, { ok: true }));
   route('GET', '/openapi.json', (req, res) => h.send(res, 200, spec));
   route('GET', '/docs', (req, res) => { res.writeHead(200, { 'content-type': 'text/html' }); res.end(docsHtml); });
